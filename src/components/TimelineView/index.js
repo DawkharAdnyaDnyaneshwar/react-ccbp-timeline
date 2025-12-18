@@ -9,31 +9,35 @@ const TimelineView = props => {
 
   return (
     <div className="app-container">
-      <div className="heading-container">
-        <h1 className="title"><span className="heading">MY JOURNEY OF
-        </span>
-        <br/>CCBP 4.0</h1>
+      <div className="responsive-container">
+        <div className="heading-container">
+          <h1 className="heading">
+            <span className="title">MY JOURNEY OF</span>
+            <br />
+            CCBP 4.0
+          </h1>
+        </div>
+        <Chrono
+          items={timelineItemsList}
+          mode="VERTICAL_ALTERNATING"
+          theme={{
+            primary: '#0967d2',
+            secondary: '#ffffff',
+            cardBgColor: 'white',
+            titleColor: '#0967d2',
+          }}
+        >
+          {timelineItemsList.map(eachEvent => (
+            <div key={eachEvent.id}>
+              {eachEvent.categoryId === 'PROJECT' ? (
+                <ProjectTimelineCard project={eachEvent} />
+              ) : (
+                <CourseTimelineCard course={eachEvent} />
+              )}
+            </div>
+          ))}
+        </Chrono>
       </div>
-      <Chrono
-        items={timelineItemsList}
-        mode="VERTICAL_ALTERNATING"
-        theme={{
-          primary: '#0967d2',
-          secondary: '#ffffff',
-          cardBgColor: 'white',
-          titleColor: '#0967d2',
-        }}
-      >
-        {timelineItemsList.map(eachEvent => (
-          <div key={eachEvent.id}>
-            {eachEvent.categoryId === 'PROJECT' ? (
-              <ProjectTimelineCard project={eachEvent} />
-            ) : (
-              <CourseTimelineCard course={eachEvent} />
-            )}
-          </div>
-        ))}
-      </Chrono>
     </div>
   )
 }

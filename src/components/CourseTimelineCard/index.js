@@ -18,9 +18,9 @@ const CourseTimelineCard = props => {
       <p className="course-description">{description}</p>
       <div className="tag-container">
         {tagsList.map(eachTag => (
-          <p key={eachTag.id} className="tag">
-            {eachTag.name}
-          </p>
+          <li key={eachTag.id} className="tagItem">
+            <p className="tag">{eachTag.name}</p>
+          </li>
         ))}
       </div>
     </div>
